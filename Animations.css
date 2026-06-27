@@ -3,37 +3,50 @@
 body {
     width: 100%;
     margin: 0px;
-        background-image: linear-gradient(skyblue, white);
+    background-image: linear-gradient(skyblue, white);
 
 }
 header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
     width: 100%;
     height: auto;
     padding: 2em;
     position: sticky;
     top: 0px;
     left: 0px;
-    margin-bottom: 300px;
-    background-image: linear-gradient(white 70%, rgba(255, 255, 255, 0.8) 100%);
+    margin-bottom: x50px;
+    background-image: linear-gradient(white 1%, rgba(255, 255, 255, 0.3) 100%);
     box-shadow: 0px 2px 20px gray;
     z-index: 5;
 }
 
-
-h1#Animations_Page_Title {
-    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    letter-spacing: 2px;
+#atomIcon {
+    width: 5%;
+    height: 5%;
+    margin-left: 20px;
+    margin-right: 50px;
 }
 
-h2 {
-    margin: 50px;
+
+h1#Animations_Page_Title {
+    font-family:'Courier New', Courier, monospace;
+}
+
+h2.title {
+    margin: 0px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 3em;
-    position: relative;
-    z-index: 10;
+    position: fixed;
+    top: 250px;
+    left: 50px;
+}
 
+h2#title1 {
+    z-index: 10;
     animation: fadeOut 5s ease-out 1 normal forwards;
-    animation-timeline: view();
+    animation-timeline: scroll();
     animation-range: entry 50% exit 100%;
 }
 
@@ -44,6 +57,26 @@ h2 {
 
     100% {
         opacity: 0%;
+        top: 390px;
+    }
+}
+
+h2#title2 {
+    top: 390px;
+    opacity: 0%;
+    z-index: 9;
+    animation: fadeIn 5s ease-in 1 normal forwards;
+    animation-timeline: scroll();
+    animation-range: entry 90% exit 100%;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0%;
+    }
+
+    100% {
+        opacity: 100%;
     }
 }
 
@@ -52,7 +85,7 @@ h2 {
     height: 200px;
     background-color: red;
     position: relative;
-    top: 46.3%;
+    margin-top: 300px;
     animation: travel 5s ease-in-out 500ms infinite alternate forwards;
     z-index: 3;
 }
@@ -65,16 +98,6 @@ h2 {
     position: relative;
     top: 75%;
     z-index: 1;
-}
-
-.sky {
-    width: 100%;
-    height: 800px;
-    background-image: linear-gradient(white, skyblue);
-    z-index: -2;
-    position: relative;
-    left: 0px;
-    top: 0px;
 }
 
 @keyframes travel {
@@ -96,7 +119,7 @@ h2 {
     height: 100%;
     position: relative;
     background-color: green;
-    color: green;
+    color: rgba(0,0,0,0);
     z-index: 4;
 
     animation: colorChange 1s ease-in 2s 1 normal forwards;
@@ -111,6 +134,5 @@ h2 {
 
     to {
         background-color: blue;
-        color: blue;
     }
 }
